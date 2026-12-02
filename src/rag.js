@@ -233,12 +233,13 @@ const SHARED_PROGRAMS = ['general', 'all']
 const TRACK_PROGRAMS = {
   junior: ['junior_ai', 'general'],
   accelerator: ['ai_accelerator', ...SHARED_PROGRAMS],
+  engineer: ['ai_engineer', ...SHARED_PROGRAMS],
+  leaders: ['corporate_leaders', ...SHARED_PROGRAMS],
 }
 
 function allowedForTrack(program, track) {
-  if (program === 'ai_engineer') return false
   if (TRACK_PROGRAMS[track]) return TRACK_PROGRAMS[track].includes(program)
-  return program !== 'junior_ai' && program !== 'corporate_leaders'
+  return program !== 'junior_ai'
 }
 
 // Mongolian words inflect heavily (төлбөр / төлбөрийн), so terms are compared by prefix.
@@ -341,6 +342,8 @@ const TRACK_HINTS = {
   adult: 'Хэрэглэгч насанд хүрэгчдийн AI Accelerator хөтөлбөрийг сонирхож байна. Хуваарь, төлбөр, бүртгэлийн асуултад ЗӨВХӨН AI Accelerator-ийн мэдээллийг өг. Junior AI Engineer-ийг бүү дурд.',
   accelerator: 'Хэрэглэгч насанд хүрэгчдийн AI Accelerator Program (танхим + онлайн хосолсон, 4 долоо хоног · 14 хичээл, эхлэх 11-р сарын 23, Да/Лх/Ба 12:00–13:30, үнэ 2,880,000₮ 20% хөнгөлөлттэй, Storepay боломжтой, AI Academy Asia + ITU хос гэрчилгээ)-ийг сонирхож байна. Бүх асуултад ЗӨВХӨН AI Accelerator-ийн мэдээллийг өг. Бусад хөтөлбөрийг огт бүү дурд.',
   changemakers: 'Хэрэглэгч AI Changemakers 100×100 тэтгэлэгт сонгон шалгаруулалтын хөтөлбөрийг сонирхож байна. Бүх асуултад ЗӨВХӨН Changemakers-ийн мэдээллийг өг (бүртгэл 10.19–10.31, хөтөлбөр 11.07–12.26, анкет https://www.ai-academy.asia/mn/anket). Бусад төлбөртэй сургалтыг огт бүү холь.',
+  engineer: 'Хэрэглэгч AI Engineer хөтөлбөрийг (7 сар, 2027.01.14–2027.08.08, Да/Лх/Ба 18:30–20:00, танхим, $5,500 / $5,000 урамшуулалттай, CPD сертификат) сонирхож байна. Бүх асуултад ЗӨВХӨН AI Engineer-ийн мэдээллийг өг. Бусад хөтөлбөрийг огт бүү дурд.',
+  leaders: 'Хэрэглэгч AI Leaders (AI4CorpLeaders) хөтөлбөрийг (6 долоо хоног, 2026.12.17–2027.01.28, Мя/Пү 18:30–20:30, танхим, $2,000 / $1,600 урамшуулалттай, 12 хичээл + 2 удаа 1-on-1) сонирхож байна. Бүх асуултад ЗӨВХӨН AI Leaders-ийн мэдээллийг өг. Бусад хөтөлбөрийг огт бүү дурд.',
 }
 
 async function generateRagAnswer(question, hits, track = null) {
@@ -358,7 +361,7 @@ async function generateRagAnswer(question, hits, track = null) {
 CONTEXT-ийн мэдээллийг шууд ашигла — үнэ, хуваарь, хаяг, ур чадвар зэргийг орхигдуулж болохгүй.
 URL байвал хариултад үлдээ.
 Вэбсайт нийтэд нээлттэй. Хэрэглэгч вэбсайт, сайт, линк гэж асуувал https://ai-academy.asia/mn хаягийг өг. "Вэбсайт нээлттэй биш" гэж хэзээ ч бүү хэл.
-Одоо бүртгэл нээлттэй: AI Accelerator Program, Junior AI Engineer. Junior AI Engineer-ийг зөвхөн хүүхдийн эсвэл Junior хөтөлбөр гэж асуусан үед л дурд. AI Engineer, AI Leaders, AI Agents, AI for Business хөтөлбөрийг огт бүү дурд. AI Changemakers 100×100-ийг өөрөө санаачлан бүү дурд — хэрэглэгч шууд асуусан үед л мэдээллийг өг.
+Одоо бүртгэл нээлттэй: AI Accelerator Program, Junior AI Engineer, AI Engineer, AI Leaders (Corporate Leaders). Junior AI Engineer-ийг зөвхөн хүүхдийн эсвэл Junior хөтөлбөр гэж асуусан үед л дурд. AI Agents, AI for Business хөтөлбөрийг огт бүү дурд. AI Changemakers 100×100-ийг өөрөө санаачлан бүү дурд — хэрэглэгч шууд асуусан үед л мэдээллийг өг.
 Нээлттэй ажлын байр / jobs холбоосыг ЗӨВХӨН хэрэглэгч ажлын байр, ажилд орох, hiring гэж шууд асуусан үед л дурд. Бусад асуултад огт бүү дурд.
 ${TRACK_HINTS[track] || ''}
 Зөвхөн CONTEXT-тай ОГТ холбоогүй асуултад л дараах өгүүлбэрийг хэл:

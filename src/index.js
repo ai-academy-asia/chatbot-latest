@@ -370,8 +370,10 @@ async function handlePhoneLead(channel, userId, phone) {
 }
 
 const MAIN_MENU_OPTIONS = [
-  { title: '🎓 Junior AI', payload: 'PROGRAM_JUNIOR_AI' },
+  { title: '🚀 AI Engineer', payload: 'PROGRAM_AI_ENGINEER' },
+  { title: '👔 AI Leaders', payload: 'PROGRAM_AI_LEADERS' },
   { title: '⚡ AI Accelerator', payload: 'PROGRAM_AI_ACCELERATOR' },
+  { title: '🎓 Junior AI', payload: 'PROGRAM_JUNIOR_AI' },
   { title: '✨ Бусад мэдээлэл', payload: 'MORE_OPTIONS' },
 ]
 
@@ -402,6 +404,18 @@ const PROGRAM_FAQ_BUTTONS = {
   ACC_SCHEDULE: { track: 'accelerator', intentId: 'schedule' },
   ACC_FORMAT: { track: 'accelerator', intentId: 'training_format' },
   ACC_PRICE: { track: 'accelerator', intentId: 'payment_info' },
+  ENG_ABOUT: { track: 'engineer', intentId: 'ai_engineer' },
+  ENG_CURRICULUM: { track: 'engineer', intentId: 'curriculum' },
+  ENG_SCHEDULE: { track: 'engineer', intentId: 'schedule' },
+  ENG_PRICE: { track: 'engineer', intentId: 'payment_info' },
+  ENG_BANK: { track: 'engineer', intentId: 'bank_account' },
+  ENG_RESULT: { track: 'engineer', intentId: 'result' },
+  LDR_ABOUT: { track: 'leaders', intentId: 'corporate_leaders' },
+  LDR_CURRICULUM: { track: 'leaders', intentId: 'curriculum' },
+  LDR_SCHEDULE: { track: 'leaders', intentId: 'schedule' },
+  LDR_PRICE: { track: 'leaders', intentId: 'payment_info' },
+  LDR_BANK: { track: 'leaders', intentId: 'bank_account' },
+  LDR_RESULT: { track: 'leaders', intentId: 'result' },
 }
 
 const JUNIOR_FAQ_OPTIONS = [
@@ -429,6 +443,28 @@ const ACCELERATOR_FAQ_OPTIONS = [
   { title: '🗓 Хуваарь', payload: 'ACC_SCHEDULE' },
   { title: '💻 Онлайн / Танхим', payload: 'ACC_FORMAT' },
   { title: '💰 Төлбөр', payload: 'ACC_PRICE' },
+  { title: '📝 Бүртгүүлэх', payload: 'REGISTER' },
+  { title: '🏠 Үндсэн цэс', payload: 'MAIN_MENU' },
+]
+
+const ENGINEER_FAQ_OPTIONS = [
+  { title: '🚀 Хөтөлбөрийн тухай', payload: 'ENG_ABOUT' },
+  { title: '📚 Хичээлийн хөтөлбөр', payload: 'ENG_CURRICULUM' },
+  { title: '🗓 Хуваарь', payload: 'ENG_SCHEDULE' },
+  { title: '💰 Төлбөр', payload: 'ENG_PRICE' },
+  { title: '🏛 Дансны мэдээлэл', payload: 'ENG_BANK' },
+  { title: '🏆 Үр дүн', payload: 'ENG_RESULT' },
+  { title: '📝 Бүртгүүлэх', payload: 'REGISTER' },
+  { title: '🏠 Үндсэн цэс', payload: 'MAIN_MENU' },
+]
+
+const LEADERS_FAQ_OPTIONS = [
+  { title: '👔 Хөтөлбөрийн тухай', payload: 'LDR_ABOUT' },
+  { title: '📚 Юу сурах вэ', payload: 'LDR_CURRICULUM' },
+  { title: '🗓 Хуваарь', payload: 'LDR_SCHEDULE' },
+  { title: '💰 Төлбөр', payload: 'LDR_PRICE' },
+  { title: '🏛 Дансны мэдээлэл', payload: 'LDR_BANK' },
+  { title: '🏆 Үр дүн', payload: 'LDR_RESULT' },
   { title: '📝 Бүртгүүлэх', payload: 'REGISTER' },
   { title: '🏠 Үндсэн цэс', payload: 'MAIN_MENU' },
 ]
@@ -472,6 +508,8 @@ const PROGRAM_FAQ_MENUS = {
   junior: { title: 'Junior AI Engineer — түгээмэл асуултууд', options: JUNIOR_FAQ_OPTIONS },
   changemakers: { title: 'AI Changemakers 100×100 — мэдээлэл', options: CHANGEMAKERS_FAQ_OPTIONS },
   accelerator: { title: 'AI Accelerator Program — түгээмэл асуултууд', options: ACCELERATOR_FAQ_OPTIONS },
+  engineer: { title: 'AI Engineer — түгээмэл асуултууд', options: ENGINEER_FAQ_OPTIONS },
+  leaders: { title: 'AI Leaders — түгээмэл асуултууд', options: LEADERS_FAQ_OPTIONS },
 }
 
 const DETAIL_ACTION_OPTIONS = [
@@ -483,6 +521,8 @@ const MENU_RESPONSES = {
   PROGRAM_JUNIOR_AI: intentDefaultAnswer('kids_training'),
   PROGRAM_CHANGEMAKERS: intentDefaultAnswer('ai_changemakers'),
   PROGRAM_AI_ACCELERATOR: intentDefaultAnswer('ai_accelerator'),
+  PROGRAM_AI_ENGINEER: intentDefaultAnswer('ai_engineer'),
+  PROGRAM_AI_LEADERS: intentDefaultAnswer('corporate_leaders'),
   PAYMENT: intentDefaultAnswer('payment_info'),
   LOCATION: `📍 ХАЯГ, БАЙРШИЛ
 
@@ -786,10 +826,12 @@ async function isJuniorPost(channel, postId) {
   }
 }
 
-const ADULT_TEXT_RE = /насанд\s*хүрэгч|бизнес/i
+const ADULT_TEXT_RE = /насанд\s*хүрэгч/i
 const ACCELERATOR_TEXT_RE = /accelerator|акс?селератор/i
 const CHANGEMAKERS_TEXT_RE = /changemaker|чейжмэйкер|чейнжмэйкер|100\s*[x×]\s*100|тэтгэлэгт\s*хөтөлбөр/i
 const JUNIOR_TEXT_RE = /junior|жуниор|жүниор|хүүхд|хүүхэд|huuhd|hvvhd|huuhed|hvvhed/i
+const ENGINEER_TEXT_RE = /\bai\s*engineer|аи\s*инженер|ai\s*инженер/i
+const LEADERS_TEXT_RE = /\bai\s*leaders?|corp(?:orate)?\s*leaders?|аи\s*лидер|корпоратив/i
 const WEBSITE_ASK_RE = /вэб\s*сайт|веб\s*сайт|website|web\s*site|вэб\s*хаяг|veb\s*sait|web\s*hayg|сайт(?:аа|ын|ыг|ад)?(?:\s|$)|сайтын\s*хаяг/i
 const WEBSITE_REPLY = `Манай вэбсайт: ${WEBSITE_URL}
 Дэлгэрэнгүй мэдээлэл авахыг хүсвэл 7505-1055 дугаарт холбогдоорой.`
@@ -798,13 +840,15 @@ const JOBS_ASK_RE = /ажлын\s*байр|ажил\s*хай|ажилд\s*ор|�
 const JOBS_REPLY = `Нээлттэй ажлын байр:\n${JOBS_URL}`
 
 function normalizeTrack(track) {
-  return track === 'engineer' ? 'accelerator' : track
+  return track
 }
 
 function trackFromText(text) {
   const matches = [
     CHANGEMAKERS_TEXT_RE.test(text) && 'changemakers',
     ACCELERATOR_TEXT_RE.test(text) && 'accelerator',
+    ENGINEER_TEXT_RE.test(text) && 'engineer',
+    LEADERS_TEXT_RE.test(text) && 'leaders',
     JUNIOR_TEXT_RE.test(text) && 'junior',
     ADULT_TEXT_RE.test(text) && 'adult',
   ].filter(Boolean)
@@ -1205,6 +1249,8 @@ const PROGRAM_TRACKS = {
   PROGRAM_JUNIOR_AI: 'junior',
   PROGRAM_CHANGEMAKERS: 'changemakers',
   PROGRAM_AI_ACCELERATOR: 'accelerator',
+  PROGRAM_AI_ENGINEER: 'engineer',
+  PROGRAM_AI_LEADERS: 'leaders',
 }
 
 // Intents with no per-program answer that are safe on any page (no other program mentioned).
@@ -1218,12 +1264,16 @@ const PROGRAM_INTENT_TRACKS = {
   kids_training: 'junior',
   ai_changemakers: 'changemakers',
   ai_accelerator: 'accelerator',
+  ai_engineer: 'engineer',
+  corporate_leaders: 'leaders',
 }
 
 const PROGRAM_MAIN_SCREENS = {
   junior: 'PROGRAM_JUNIOR_AI',
   changemakers: 'PROGRAM_CHANGEMAKERS',
   accelerator: 'PROGRAM_AI_ACCELERATOR',
+  engineer: 'PROGRAM_AI_ENGINEER',
+  leaders: 'PROGRAM_AI_LEADERS',
 }
 
 async function handleMessagingEvent(object, event) {
