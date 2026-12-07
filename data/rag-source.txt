@@ -23,7 +23,7 @@
 Үнэ: 2,880,000₮ (20% хөнгөлөлттэй). Storepay боломжтой.
 Сертификат: AI Academy Asia + ITU AI Skills Coalition хос гэрчилгээ.
 Урьдчилсан мэдлэг, код бичих чадвар шаардлагагүй. Төгсөхдөө: өөрийн Admin Panel, контент, мессеж, захиалгын AI агентууд.
-Бүртгүүлэх: https://www.ai-academy.asia/mn/what-we-offer
+Бүртгүүлэх: https://www.ai-academy.asia/mn
 Утас: 7505-1055
 
 ## AI Changemakers 100×100
@@ -67,7 +67,7 @@ ITU AI Skills Coalition-ийн хүрээнд, Нэткапитал Санхүү
 💰 Төлбөр: 1,000,000₮
 
 ⚠️ Суудлын тоо хязгаартай — амжиж бүртгүүлээрэй!
-🔗 Бүртгүүлэх: https://www.ai-academy.asia/mn/what-we-offer
+🔗 Бүртгүүлэх: https://www.ai-academy.asia/mn
 📞 Утас: 7505-1055
 
 🗓 ХУВААРЬ
@@ -101,5 +101,5 @@ Junior AI Engineer хөтөлбөрийн төлбөр: 1,000,000₮
 
 🛠 Хэрэгсэл: Google Colab, scikit-learn, Gradio, Hugging Face Spaces, Replit, Kahoot, Teachable Machine, Plotly Express, Gemini Canvas, EarSketch, Trinket, p5.js, Padlet, Python Tutor, Parsons Puzzles
 
-🔗 Бүртгүүлэх: https://www.ai-academy.asia/mn/what-we-offer
+🔗 Бүртгүүлэх: https://www.ai-academy.asia/mn
 📞 7505-1055
