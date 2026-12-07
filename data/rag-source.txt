@@ -84,5 +84,22 @@ ITU AI Skills Coalition-ийн хүрээнд, Нэткапитал Санхүү
 
 Junior AI Engineer хөтөлбөрийн төлбөр: 1,000,000₮
 
+📚 ХИЧЭЭЛИЙН ХӨТӨЛБӨР (13 хичээл)
+1. AI Fundamentals, Neuroscience, Problem Solving
+2. Python I: text adventure (if/else, loops, functions)
+3. Python II: music and animation lab
+4. Data science: preprocessing & visualization
+5. ML Showdown I: classification
+6. ML Showdown II: regression
+7. Vibe coding: wrap ML in a web app
+8. Deployment: web app live online
+9. AI Ethics + capstone: choose problem, plan, team
+10. Capstone build day 1: working MVP
+11. Capstone build day 2: test and fix
+12. Final polish + pitch/demo prep
+13. Demo Day
+
+🛠 Хэрэгсэл: Google Colab, scikit-learn, Gradio, Hugging Face Spaces, Replit, Kahoot, Teachable Machine, Plotly Express, Gemini Canvas, EarSketch, Trinket, p5.js, Padlet, Python Tutor, Parsons Puzzles
+
 🔗 Бүртгүүлэх: https://www.ai-academy.asia/mn/what-we-offer
 📞 7505-1055
