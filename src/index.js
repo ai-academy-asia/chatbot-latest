@@ -373,7 +373,7 @@ const MAIN_MENU_OPTIONS = [
   { title: '🚀 AI Engineer', payload: 'PROGRAM_AI_ENGINEER' },
   { title: '👔 AI Leaders', payload: 'PROGRAM_AI_LEADERS' },
   { title: '⚡ AI Accelerator', payload: 'PROGRAM_AI_ACCELERATOR' },
-  { title: '🎓 Junior AI', payload: 'PROGRAM_JUNIOR_AI' },
+  { title: '🎓 Хүүхдийн AI хөтөлбөр', payload: 'PROGRAM_JUNIOR_AI' },
   { title: '✨ Бусад мэдээлэл', payload: 'MORE_OPTIONS' },
 ]
 
@@ -505,7 +505,7 @@ AI агент болон систем бүтээх, бизнесийн урсг�
 }
 
 const PROGRAM_FAQ_MENUS = {
-  junior: { title: 'Junior AI — түгээмэл асуултууд', options: JUNIOR_FAQ_OPTIONS },
+  junior: { title: 'Хүүхдийн AI хөтөлбөр — түгээмэл асуултууд', options: JUNIOR_FAQ_OPTIONS },
   changemakers: { title: 'AI Changemakers 100×100 — мэдээлэл', options: CHANGEMAKERS_FAQ_OPTIONS },
   accelerator: { title: 'AI Accelerator Program — түгээмэл асуултууд', options: ACCELERATOR_FAQ_OPTIONS },
   engineer: { title: 'AI Engineer — түгээмэл асуултууд', options: ENGINEER_FAQ_OPTIONS },
