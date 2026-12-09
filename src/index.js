@@ -505,7 +505,7 @@ AI агент болон систем бүтээх, бизнесийн урсг�
 }
 
 const PROGRAM_FAQ_MENUS = {
-  junior: { title: 'Junior AI Engineer — түгээмэл асуултууд', options: JUNIOR_FAQ_OPTIONS },
+  junior: { title: 'Junior AI — түгээмэл асуултууд', options: JUNIOR_FAQ_OPTIONS },
   changemakers: { title: 'AI Changemakers 100×100 — мэдээлэл', options: CHANGEMAKERS_FAQ_OPTIONS },
   accelerator: { title: 'AI Accelerator Program — түгээмэл асуултууд', options: ACCELERATOR_FAQ_OPTIONS },
   engineer: { title: 'AI Engineer — түгээмэл асуултууд', options: ENGINEER_FAQ_OPTIONS },
