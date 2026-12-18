@@ -795,7 +795,7 @@ function commentReplyTokenName(channel) {
   return activePage() === DEFAULT_PAGE ? 'FB_PRIVATE_REPLY_TOKEN' : 'FB_PRIVATE_REPLY_TOKEN_2'
 }
 
-const JUNIOR_POST_RE = /junior|жуниор|жүниор|хүүхд|huuhd|hvvhd/i
+const JUNIOR_POST_RE = /junior|жуниор|жүниор|хүүхд|хүүхэд|huuhd|hvvhd|huuhed|hvvhed/i
 const postJuniorCache = new Map()
 
 async function isJuniorPost(channel, postId) {
