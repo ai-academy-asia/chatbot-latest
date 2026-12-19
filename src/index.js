@@ -52,7 +52,7 @@ const PAGE_ID = process.env.PAGE_ID ? String(process.env.PAGE_ID) : null
 const META_API_VERSION = process.env.META_API_VERSION || 'v25.0'
 
 // Facebook pages served by this bot. The default page keeps the original env vars; the second
-// page (PAGE_ID_2) is locked to one program track (default: accelerator).
+// page (PAGE_ID_2) is locked to one program track (default: none).
 const DEFAULT_PAGE = {
   pageId: PAGE_ID,
   accessToken: FB_PAGE_ACCESS_TOKEN,
@@ -68,7 +68,7 @@ if (process.env.PAGE_ID_2) {
     pageId: secondPageId,
     accessToken: secondPageToken,
     privateReplyToken: process.env.FB_PRIVATE_REPLY_TOKEN_2 || secondPageToken,
-    forcedTrack: process.env.PAGE_TRACK_2 || 'accelerator',
+    forcedTrack: process.env.PAGE_TRACK_2 || null,
   })
 }
 // Instagram accounts served by this bot. The first uses IG_PAGE_ACCESS_TOKEN;
@@ -92,7 +92,7 @@ if (IG_PAGE_ACCESS_TOKEN_2) {
     accountId: secondAccountId,
     accessToken: IG_PAGE_ACCESS_TOKEN_2,
     privateReplyToken: IG_PAGE_ACCESS_TOKEN_2,
-    forcedTrack: process.env.IG_TRACK_2 || process.env.PAGE_TRACK_2 || 'accelerator',
+    forcedTrack: process.env.IG_TRACK_2 || process.env.PAGE_TRACK_2 || null,
     tokenName: 'IG_PAGE_ACCESS_TOKEN_2',
   })
 }
@@ -315,7 +315,7 @@ function intentDefaultAnswer(intentId) {
   return INTENTS_DATA.intents.find(intent => intent.id === intentId)?.answers?.default || null
 }
 
-const PRIVATE_REPLY_MESSAGE = intentDefaultAnswer('ai_accelerator')
+const PRIVATE_REPLY_MESSAGE = intentDefaultAnswer('surgaltiin_medeelel')
 
 // Sent exactly once per user, on their first incoming message (including otherwise-ignored
 // "silent" messages). See claimPhoneAsk() for the one-time guarantee.
@@ -372,7 +372,6 @@ async function handlePhoneLead(channel, userId, phone) {
 const MAIN_MENU_OPTIONS = [
   { title: '🚀 AI Engineer', payload: 'PROGRAM_AI_ENGINEER' },
   { title: '👔 AI Leaders', payload: 'PROGRAM_AI_LEADERS' },
-  { title: '⚡ AI Accelerator', payload: 'PROGRAM_AI_ACCELERATOR' },
   { title: '🎓 Хүүхдийн AI хөтөлбөр', payload: 'PROGRAM_JUNIOR_AI' },
   { title: '✨ Бусад мэдээлэл', payload: 'MORE_OPTIONS' },
 ]
@@ -400,10 +399,6 @@ const PROGRAM_FAQ_BUTTONS = {
   CM_WHO: { track: 'changemakers', answerKey: 'who' },
   CM_DATES: { track: 'changemakers', answerKey: 'dates' },
   CM_SELECT: { track: 'changemakers', answerKey: 'select' },
-  ACC_ABOUT: { track: 'accelerator', intentId: 'ai_accelerator' },
-  ACC_SCHEDULE: { track: 'accelerator', intentId: 'schedule' },
-  ACC_FORMAT: { track: 'accelerator', intentId: 'training_format' },
-  ACC_PRICE: { track: 'accelerator', intentId: 'payment_info' },
   ENG_ABOUT: { track: 'engineer', intentId: 'ai_engineer' },
   ENG_CURRICULUM: { track: 'engineer', intentId: 'curriculum' },
   ENG_SCHEDULE: { track: 'engineer', intentId: 'schedule' },
@@ -435,15 +430,6 @@ const CHANGEMAKERS_FAQ_OPTIONS = [
   { title: '🗓 Огноо', payload: 'CM_DATES' },
   { title: '✅ Шалгаруулалт', payload: 'CM_SELECT' },
   { title: '📝 Анкет бөглөх', payload: 'REGISTER' },
-  { title: '🏠 Үндсэн цэс', payload: 'MAIN_MENU' },
-]
-
-const ACCELERATOR_FAQ_OPTIONS = [
-  { title: '⚡ Хөтөлбөрийн тухай', payload: 'ACC_ABOUT' },
-  { title: '🗓 Хуваарь', payload: 'ACC_SCHEDULE' },
-  { title: '💻 Онлайн / Танхим', payload: 'ACC_FORMAT' },
-  { title: '💰 Төлбөр', payload: 'ACC_PRICE' },
-  { title: '📝 Бүртгүүлэх', payload: 'REGISTER' },
   { title: '🏠 Үндсэн цэс', payload: 'MAIN_MENU' },
 ]
 
@@ -507,7 +493,6 @@ AI агент болон систем бүтээх, бизнесийн урсг�
 const PROGRAM_FAQ_MENUS = {
   junior: { title: 'Хүүхдийн AI хөтөлбөр — түгээмэл асуултууд', options: JUNIOR_FAQ_OPTIONS },
   changemakers: { title: 'AI Changemakers 100×100 — мэдээлэл', options: CHANGEMAKERS_FAQ_OPTIONS },
-  accelerator: { title: 'AI Accelerator Program — түгээмэл асуултууд', options: ACCELERATOR_FAQ_OPTIONS },
   engineer: { title: 'AI Engineer — түгээмэл асуултууд', options: ENGINEER_FAQ_OPTIONS },
   leaders: { title: 'AI Leaders — түгээмэл асуултууд', options: LEADERS_FAQ_OPTIONS },
 }
@@ -520,7 +505,6 @@ const DETAIL_ACTION_OPTIONS = [
 const MENU_RESPONSES = {
   PROGRAM_JUNIOR_AI: intentDefaultAnswer('kids_training'),
   PROGRAM_CHANGEMAKERS: intentDefaultAnswer('ai_changemakers'),
-  PROGRAM_AI_ACCELERATOR: intentDefaultAnswer('ai_accelerator'),
   PROGRAM_AI_ENGINEER: intentDefaultAnswer('ai_engineer'),
   PROGRAM_AI_LEADERS: intentDefaultAnswer('corporate_leaders'),
   PAYMENT: intentDefaultAnswer('payment_info'),
@@ -827,7 +811,6 @@ async function isJuniorPost(channel, postId) {
 }
 
 const ADULT_TEXT_RE = /насанд\s*хүрэгч/i
-const ACCELERATOR_TEXT_RE = /accelerator|акс?селератор/i
 const CHANGEMAKERS_TEXT_RE = /changemaker|чейжмэйкер|чейнжмэйкер|100\s*[x×]\s*100|тэтгэлэгт\s*хөтөлбөр/i
 const JUNIOR_TEXT_RE = /junior|жуниор|жүниор|хүүхд|хүүхэд|huuhd|hvvhd|huuhed|hvvhed/i
 const ENGINEER_TEXT_RE = /\bai\s*engineer|аи\s*инженер|ai\s*инженер/i
@@ -846,7 +829,6 @@ function normalizeTrack(track) {
 function trackFromText(text) {
   const matches = [
     CHANGEMAKERS_TEXT_RE.test(text) && 'changemakers',
-    ACCELERATOR_TEXT_RE.test(text) && 'accelerator',
     ENGINEER_TEXT_RE.test(text) && 'engineer',
     LEADERS_TEXT_RE.test(text) && 'leaders',
     JUNIOR_TEXT_RE.test(text) && 'junior',
@@ -998,7 +980,7 @@ async function processComment({
   }
 
   // One private reply per comment. Junior posts get the Junior program;
-  // every other comment gets AI Accelerator. Phone ask follows the first time.
+  // every other comment gets general program info. Phone ask follows the first time.
   const forcedTrack = normalizeTrack(activePage().forcedTrack)
   const juniorPost = forcedTrack
     ? forcedTrack === 'junior'
@@ -1027,7 +1009,7 @@ async function processComment({
 
   const recipientId = privateReplyResult?.recipient_id
   if (privateReplyResult) {
-    await rememberTrack(channel, recipientId, juniorPost ? 'junior' : 'accelerator')
+    await rememberTrack(channel, recipientId, juniorPost ? 'junior' : null)
   }
 
   let publicReplyFailed = false
@@ -1248,7 +1230,6 @@ const TRACK_MENU_INTENTS = {
 const PROGRAM_TRACKS = {
   PROGRAM_JUNIOR_AI: 'junior',
   PROGRAM_CHANGEMAKERS: 'changemakers',
-  PROGRAM_AI_ACCELERATOR: 'accelerator',
   PROGRAM_AI_ENGINEER: 'engineer',
   PROGRAM_AI_LEADERS: 'leaders',
 }
@@ -1263,7 +1244,6 @@ function intentAllowedForTrack(intentId, track) {
 const PROGRAM_INTENT_TRACKS = {
   kids_training: 'junior',
   ai_changemakers: 'changemakers',
-  ai_accelerator: 'accelerator',
   ai_engineer: 'engineer',
   corporate_leaders: 'leaders',
 }
@@ -1271,7 +1251,6 @@ const PROGRAM_INTENT_TRACKS = {
 const PROGRAM_MAIN_SCREENS = {
   junior: 'PROGRAM_JUNIOR_AI',
   changemakers: 'PROGRAM_CHANGEMAKERS',
-  accelerator: 'PROGRAM_AI_ACCELERATOR',
   engineer: 'PROGRAM_AI_ENGINEER',
   leaders: 'PROGRAM_AI_LEADERS',
 }
