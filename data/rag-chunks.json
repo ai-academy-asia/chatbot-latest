@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "notes": "Organized from data/rag-source.txt. Open: AI Engineer, AI Leaders. AI Changemakers 100x100 (scholarship) answered only on direct ask.",
+  "notes": "Organized from data/rag-source.txt. Open: AI Engineer, AI Leaders, AI 101 Online. AI Changemakers 100x100 (scholarship) answered only on direct ask.",
   "chunks": [
     {
       "id": "academy-overview",
@@ -14,28 +14,28 @@
       "category": "overview",
       "program": "all",
       "title": "Сургалтын мэдээлэл — одоогийн хөтөлбөрүүд, юу сурах, хуваарь, үнэ / medeelel",
-      "content": "🎓 СУРГАЛТЫН МЭДЭЭЛЭЛ\n\nAI Academy Asia-ийн хөтөлбөр:\n\n🚀 AI ENGINEER (насанд хүрэгчид · 7 сар)\nАжилд бүрэн бэлэн (Job-Ready) мэргэжлийн AI инженер. Код бичих мэдлэг шаардлагагүй.\n🗓 2027.01.14 – 2027.08.08 · Даваа, Лхагва, Баасан · 18:30–20:00\n💰 $5,000 (17,900,000₮) · CPD сертификат (100+ улс)\n\n👔 AI LEADERS (насанд хүрэгчид · 6 долоо хоног)\nБайгууллагын удирдлагууд, бизнес эрхлэгчдэд. AI-г стратеги, шийдвэрт нэгтгэх.\n🗓 2026.12.17 – 2027.01.28 · Мягмар, Пүрэв · 18:30–20:30\n💰 $1,600 (5,696,000₮) · Membership Card\n\n🎓 ХҮҮХДИЙН AI ХӨТӨЛБӨР (14–18 нас · 13 хичээл)\nХүүхэд, залууст AI бүтээх бодит мэдлэг олгох онлайн хөтөлбөр.\n🗓 2026.12.28 – 2027.01.15 · Даваагаас Баасан · 14:00–15:30 · 100% онлайн\n💰 2,000,000₮-оос 50% хямдраад 1,000,000₮\n\n📍 ITC Tower, 11 давхар (CU-гийн ард талын лифт)\n📞 7505-1055 · 🔗 https://ai-academy.asia/mn"
+      "content": "🎓 СУРГАЛТЫН МЭДЭЭЛЭЛ\n\nAI Academy Asia-ийн хөтөлбөр:\n\n🚀 AI Engineer — 7 сар · танхим · $5,000\n👔 AI Leaders — 6 долоо хоног · танхим · $1,600\n💻 AI 101 Online — 4 долоо хоног · онлайн · 1,000,000₮\n🎓 Хүүхдийн AI хөтөлбөр — 14–18 нас · онлайн · 1,000,000₮\n\n📞 7505-1055 · 🔗 https://ai-academy.asia/mn"
     },
     {
       "id": "schedule-both",
       "category": "schedule",
       "program": "all",
       "title": "Хөтөлбөрүүдийн хуваарь / heden udur doloo honog",
-      "content": "Сургалтын хуваарь (heden udur, heden udaa, doloo honog):\n\n🚀 AI Engineer — 1-р сарын 14-нөөс (7 сар · 2027.01.14 – 2027.08.08) · Даваа, Лхагва, Баасан · 18:30–20:00\n\n👔 AI Leaders — 12-р сарын 17-нөөс (6 долоо хоног · 2026.12.17 – 2027.01.28) · Мягмар, Пүрэв · 18:30–20:30"
+      "content": "Сургалтын хуваарь:\n\n🚀 AI Engineer — 2027.01.14 · Да/Лх/Ба 18:30–20:00\n👔 AI Leaders — 2026.12.17 · Мя/Пү 18:30–20:30\n💻 AI 101 Online — 2027.01.15 · Да/Лх/Ба 12:00–13:30 · 100% онлайн"
     },
     {
       "id": "price",
       "category": "price",
       "program": "all",
       "title": "Сургалтын төлбөр / tolbor une",
-      "content": "💳 Сургалтын төлбөр (tolbor, une)\n\n🚀 AI Engineer (7 сар):\n💰 Үндсэн төлбөр: $5,500\n🏷️ 10% урамшуулалттай үнэ: $5,000 (17,900,000₮)\n💡 20% урьдчилгаа: 3,580,000₮\n\n👔 AI Leaders (6 долоо хоног):\n💰 Үндсэн төлбөр: $2,000\n🏷️ 20% урамшуулалттай үнэ: $1,600 (5,696,000₮)\n💡 30% урьдчилгаа: $480 (1,708,800₮)\n\nТөлбөр хэд вэ? Heden tugrug ve? Tolbor hed ve?"
+      "content": "💳 Сургалтын төлбөр\n\n🚀 AI Engineer — $5,000 (17,900,000₮)\n👔 AI Leaders — $1,600 (5,696,000₮)\n💻 AI 101 Online — 1,000,000₮\n🎓 Хүүхдийн AI хөтөлбөр — 1,000,000₮"
     },
     {
       "id": "age-requirement",
       "category": "prerequisites",
       "program": "general",
       "title": "Насны ангилал насанд хүрэгчид 18+",
-      "content": "AI Engineer, AI Leaders хөтөлбөрүүд насанд хүрэгчдэд зориулагдсан бөгөөд 18-аас дээш насныхан хамрагдах боломжтой.\n\n📞 Дэлгэрэнгүй: 7505-1055"
+      "content": "AI Engineer, AI Leaders, AI 101 Online хөтөлбөрүүд насанд хүрэгчдэд зориулагдсан (18+).\n\n📞 Дэлгэрэнгүй: 7505-1055"
     },
     {
       "id": "bank-account",
@@ -63,14 +63,14 @@
       "category": "schedule",
       "program": "all",
       "title": "Хөтөлбөр хэзээ эхлэх вэ / эхлэх огноо",
-      "content": "📅 ЭХЛЭХ ОГНОО\n\n🚀 AI Engineer: 1-р сарын 14 (2027.01.14 – 2027.08.08) · Даваа, Лхагва, Баасан 18:30–20:00\n\n👔 AI Leaders: 12-р сарын 17 (2026.12.17 – 2027.01.28) · Мягмар, Пүрэв 18:30–20:30"
+      "content": "📅 ЭХЛЭХ ОГНОО\n\n🚀 AI Engineer: 1-р сарын 14 (2027.01.14 – 2027.08.08)\n👔 AI Leaders: 12-р сарын 17 (2026.12.17 – 2027.01.28)\n💻 AI 101 Online: 1-р сарын 15 (2027.01.15 – 2027.02.12)"
     },
     {
       "id": "registration",
       "category": "registration",
       "program": "general",
       "title": "Бүртгүүлэх",
-      "content": "📝 БҮРТГЭЛ\n\n🚀 AI Engineer (1-р сарын 14-нд эхэлнэ · $5,000 / 17,900,000₮)\n👔 AI Leaders (12-р сарын 17-нд эхэлнэ · $1,600 / 5,696,000₮)\n\n🔗 Бүртгүүлэх: https://www.ai-academy.asia/mn\n📞 Утас: 7505-1055"
+      "content": "📝 БҮРТГЭЛ\n\n🚀 AI Engineer — 1-р сарын 14 · $5,000\n👔 AI Leaders — 12-р сарын 17 · $1,600\n💻 AI 101 Online — 1-р сарын 15 · 1,000,000₮\n\n🔗 Бүртгүүлэх: https://www.ai-academy.asia/mn\n📞 Утас: 7505-1055"
     },
     {
       "id": "jobs",
@@ -218,6 +218,34 @@
       "program": "junior_ai",
       "title": "Хүүхдийн AI хөтөлбөр хаана хичээллэх, iMac танхим байршил",
       "content": "💻 ХЭЛБЭР\n\nСургалт 100% онлайнаар явагдана.\n📞 Утас: 7505-1055"
+    },
+    {
+      "id": "ai101-overview",
+      "category": "overview",
+      "program": "ai101",
+      "title": "AI 101 Online хөтөлбөр юу вэ",
+      "content": "💻 AI 101 ONLINE\n\n\"AI-г ажилдаа ашиглаж, өөрийн төслөө 4 долоо хоногт бүтээнэ.\"\nНасанд хүрэгчдэд зориулсан онлайн сургалт. Техникийн мэдлэг шаардахгүй.\n\n📌 СУРГАЛТЫН МЭДЭЭЛЭЛ\n🗓️ 2027.01.15 – 2027.02.12 (4 долоо хоног)\n📅 Даваа, Лхагва, Баасан · 12:00–13:30\n📚 12 хичээл · Нийт 18 цаг\n💻 100% онлайн (бичлэгээр нөхөж үзнэ)\n🏅 CPD олон улсын сертификат\n\n👥 Ажилтан, мэргэжилтэн, менежер, бизнес эрхлэгч\n💰 1,000,000₮\n\n🔗 Бүртгүүлэх: https://www.ai-academy.asia/mn\n📞 7505-1055"
+    },
+    {
+      "id": "ai101-schedule-price",
+      "category": "schedule",
+      "program": "ai101",
+      "title": "AI 101 Online хуваарь төлбөр",
+      "content": "🗓 AI 101 ONLINE — ХУВААРЬ\n\n🗓️ 2027.01.15 – 2027.02.12 (4 долоо хоног)\n📅 Даваа, Лхагва, Баасан\n⏰ 12:00 – 13:30\n💻 100% онлайн (бичлэгээр нөхөж үзнэ)\n📚 12 хичээл · Нийт 18 цаг\n\n💰 Төлбөр: 1,000,000₮\n\n🔗 Бүртгүүлэх: https://www.ai-academy.asia/mn\n📞 7505-1055"
+    },
+    {
+      "id": "ai101-curriculum",
+      "category": "curriculum",
+      "program": "ai101",
+      "title": "AI 101 Online хичээлийн хөтөлбөр 12 хичээл",
+      "content": "📚 AI 101 ONLINE — 12 ХИЧЭЭЛ (3 үе шат)\n\n📘 Үе 1: AI-тай танилцах\n1. AI-н танилцуулга, орчин үеийн хэрэглээ\n2. Prompt Engineering — AI-тай хэрхэн \"зөв ярих\" вэ\n3. Vibe Coding — кодгүйгээр вэбсайт бүтээх\n\n📗 Үе 2: AI-г ажилдаа\n4. Workflow Automation — ажлын урсгал автоматжуулах\n5. API & AI Agents — AI агент бүтээх\n6. Machine Learning-ийн үндэс\n7. AI Ethics — хариуцлагатай хэрэглээ\n\n📕 Үе 3: Бүтээж, нэвтрүүлэх\n8. No-Code AI Assistant бүтээх\n9. Creative AI — зураг, видео, аудио\n10. Cloud Deployment — AI системийг хэрэглээнд нэвтрүүлэх\n11. Capstone Project — бодит төсөл бүтээх\n12. Demo Day — төслөө танилцуулах\n\n🛠 Хэрэгсэл: Claude, ChatGPT, Microsoft 365 Copilot, Gemini, Claude Code, n8n"
+    },
+    {
+      "id": "ai101-bank",
+      "category": "price",
+      "program": "ai101",
+      "title": "AI 101 Online дансны дугаар гүйлгээний утга",
+      "content": "🏛️ AI 101 ONLINE — ДАНСНЫ МЭДЭЭЛЭЛ\n\n🏛️ Банк: Голомт банк\n💳 Дансны дугаар: 3005201198\n👤 Дансны эзэмшигч: Хиймэл Оюун Ухааны Хаб\n🔢 IBAN дугаар: MN93 0015 0030 0520 1198\n📝 Гүйлгээний утга: Овог, нэр, мэйл хаяг, утасны дугаар, AI 101"
     }
   ]
 }

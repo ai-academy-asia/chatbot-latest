@@ -5,6 +5,8 @@ const cors = require('cors')
 const cron = require('node-cron')
 const { randomUUID: uuidv4 } = require('node:crypto')
 const { AsyncLocalStorage } = require('node:async_hooks')
+const fs = require('node:fs')
+const path = require('node:path')
 const { classifyIntent, warmIntentClassifier } = require('./intent-classifier')
 const { answerWithRag, warmRag } = require('./rag')
 const {
@@ -372,6 +374,7 @@ async function handlePhoneLead(channel, userId, phone) {
 const MAIN_MENU_OPTIONS = [
   { title: '🚀 AI Engineer', payload: 'PROGRAM_AI_ENGINEER' },
   { title: '👔 AI Leaders', payload: 'PROGRAM_AI_LEADERS' },
+  { title: '💻 AI 101 Online', payload: 'PROGRAM_AI101' },
   { title: '🎓 Хүүхдийн AI хөтөлбөр', payload: 'PROGRAM_JUNIOR_AI' },
   { title: '✨ Бусад мэдээлэл', payload: 'MORE_OPTIONS' },
 ]
@@ -411,6 +414,12 @@ const PROGRAM_FAQ_BUTTONS = {
   LDR_PRICE: { track: 'leaders', intentId: 'payment_info' },
   LDR_BANK: { track: 'leaders', intentId: 'bank_account' },
   LDR_RESULT: { track: 'leaders', intentId: 'result' },
+  AI101_ABOUT: { track: 'ai101', intentId: 'ai_101_online' },
+  AI101_CURRICULUM: { track: 'ai101', intentId: 'curriculum' },
+  AI101_SCHEDULE: { track: 'ai101', intentId: 'schedule' },
+  AI101_PRICE: { track: 'ai101', intentId: 'payment_info' },
+  AI101_BANK: { track: 'ai101', intentId: 'bank_account' },
+  AI101_RESULT: { track: 'ai101', intentId: 'result' },
 }
 
 const JUNIOR_FAQ_OPTIONS = [
@@ -455,6 +464,17 @@ const LEADERS_FAQ_OPTIONS = [
   { title: '🏠 Үндсэн цэс', payload: 'MAIN_MENU' },
 ]
 
+const AI101_FAQ_OPTIONS = [
+  { title: '💻 Хөтөлбөрийн тухай', payload: 'AI101_ABOUT' },
+  { title: '📚 Хичээлийн хөтөлбөр', payload: 'AI101_CURRICULUM' },
+  { title: '🗓 Хуваарь', payload: 'AI101_SCHEDULE' },
+  { title: '💰 Төлбөр', payload: 'AI101_PRICE' },
+  { title: '🏛 Дансны мэдээлэл', payload: 'AI101_BANK' },
+  { title: '🏆 Үр дүн', payload: 'AI101_RESULT' },
+  { title: '📝 Бүртгүүлэх', payload: 'REGISTER' },
+  { title: '🏠 Үндсэн цэс', payload: 'MAIN_MENU' },
+]
+
 const CHANGEMAKERS_FAQ_ANSWERS = {
   who: `👥 AI CHANGEMAKERS — ХЭН ӨРГӨДӨЛ ГАРГАХ ВЭ?
 
@@ -495,6 +515,7 @@ const PROGRAM_FAQ_MENUS = {
   changemakers: { title: 'AI Changemakers 100×100 — мэдээлэл', options: CHANGEMAKERS_FAQ_OPTIONS },
   engineer: { title: 'AI Engineer — түгээмэл асуултууд', options: ENGINEER_FAQ_OPTIONS },
   leaders: { title: 'AI Leaders — түгээмэл асуултууд', options: LEADERS_FAQ_OPTIONS },
+  ai101: { title: 'AI 101 Online — түгээмэл асуултууд', options: AI101_FAQ_OPTIONS },
 }
 
 const DETAIL_ACTION_OPTIONS = [
@@ -507,6 +528,7 @@ const MENU_RESPONSES = {
   PROGRAM_CHANGEMAKERS: intentDefaultAnswer('ai_changemakers'),
   PROGRAM_AI_ENGINEER: intentDefaultAnswer('ai_engineer'),
   PROGRAM_AI_LEADERS: intentDefaultAnswer('corporate_leaders'),
+  PROGRAM_AI101: intentDefaultAnswer('ai_101_online'),
   PAYMENT: intentDefaultAnswer('payment_info'),
   LOCATION: `📍 ХАЯГ, БАЙРШИЛ
 
@@ -751,6 +773,45 @@ async function sendMetaMessage(object, recipientId, message, options = {}) {
   return { skipped: false, messageId: result.message_id || null }
 }
 
+const AI101_PDF_PATH = path.join(__dirname, '..', 'AI101 Online сургалтын танилцуулга.pdf')
+let ai101AttachmentId = null
+
+async function uploadAI101Pdf() {
+  const token = FB_PAGE_ACCESS_TOKEN
+  if (!token || !fs.existsSync(AI101_PDF_PATH)) return
+  try {
+    const formData = new FormData()
+    formData.append('message', JSON.stringify({
+      attachment: { type: 'file', payload: { is_reusable: true } },
+    }))
+    formData.append('filedata', new Blob([fs.readFileSync(AI101_PDF_PATH)], { type: 'application/pdf' }), 'AI101_Online.pdf')
+    const response = await fetch(
+      `https://graph.facebook.com/${META_API_VERSION}/me/message_attachments`,
+      { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: formData },
+    )
+    if (!response.ok) {
+      console.error('AI101 PDF upload failed:', await response.text())
+      return
+    }
+    const result = await response.json()
+    ai101AttachmentId = result.attachment_id
+    console.log('AI101 PDF uploaded, attachment_id:', ai101AttachmentId)
+  } catch (error) {
+    console.error('AI101 PDF upload failed:', error.message)
+  }
+}
+
+async function sendAI101Pdf(object, recipientId) {
+  if (object === 'web' || !ai101AttachmentId) return
+  try {
+    await sendMetaMessage(object, recipientId, {
+      attachment: { type: 'file', payload: { attachment_id: ai101AttachmentId } },
+    }, { allowDuplicate: true })
+  } catch (error) {
+    console.error('AI101 PDF send failed:', error.message)
+  }
+}
+
 async function sendTextChunks(object, recipientId, text) {
   let sent = 0
   let skipped = 0
@@ -810,6 +871,7 @@ async function isJuniorPost(channel, postId) {
   }
 }
 
+const AI101_TEXT_RE = /\bai\s*101|ai101/i
 const ADULT_TEXT_RE = /насанд\s*хүрэгч/i
 const CHANGEMAKERS_TEXT_RE = /changemaker|чейжмэйкер|чейнжмэйкер|100\s*[x×]\s*100|тэтгэлэгт\s*хөтөлбөр/i
 const JUNIOR_TEXT_RE = /junior|жуниор|жүниор|хүүхд|хүүхэд|huuhd|hvvhd|huuhed|hvvhed/i
@@ -831,6 +893,7 @@ function trackFromText(text) {
     CHANGEMAKERS_TEXT_RE.test(text) && 'changemakers',
     ENGINEER_TEXT_RE.test(text) && 'engineer',
     LEADERS_TEXT_RE.test(text) && 'leaders',
+    AI101_TEXT_RE.test(text) && 'ai101',
     JUNIOR_TEXT_RE.test(text) && 'junior',
     ADULT_TEXT_RE.test(text) && 'adult',
   ].filter(Boolean)
@@ -1181,6 +1244,7 @@ async function sendIntentAnswer(object, recipientId, prediction) {
     const track = PROGRAM_INTENT_TRACKS[prediction.intentId]
     await rememberTrack(object, recipientId, track)
     await sendTextChunks(object, recipientId, prediction.answer)
+    if (track === 'ai101') await sendAI101Pdf(object, recipientId)
     if (object === 'web' && PROGRAM_FAQ_MENUS[track]) {
       await sendProgramFaqMenu(object, recipientId, track)
     }
@@ -1232,6 +1296,7 @@ const PROGRAM_TRACKS = {
   PROGRAM_CHANGEMAKERS: 'changemakers',
   PROGRAM_AI_ENGINEER: 'engineer',
   PROGRAM_AI_LEADERS: 'leaders',
+  PROGRAM_AI101: 'ai101',
 }
 
 // Intents with no per-program answer that are safe on any page (no other program mentioned).
@@ -1246,6 +1311,7 @@ const PROGRAM_INTENT_TRACKS = {
   ai_changemakers: 'changemakers',
   ai_engineer: 'engineer',
   corporate_leaders: 'leaders',
+  ai_101_online: 'ai101',
 }
 
 const PROGRAM_MAIN_SCREENS = {
@@ -1253,6 +1319,7 @@ const PROGRAM_MAIN_SCREENS = {
   changemakers: 'PROGRAM_CHANGEMAKERS',
   engineer: 'PROGRAM_AI_ENGINEER',
   leaders: 'PROGRAM_AI_LEADERS',
+  ai101: 'PROGRAM_AI101',
 }
 
 async function handleMessagingEvent(object, event) {
@@ -1434,6 +1501,7 @@ async function handleMessagingEvent(object, event) {
       ? intentAnswer(TRACK_MENU_INTENTS[payload], await currentTrack(object, senderId))
       : null
     await sendTextChunks(object, senderId, trackAnswer || MENU_RESPONSES[payload])
+    if (payload === 'PROGRAM_AI101') await sendAI101Pdf(object, senderId)
 
     if (PROGRAM_FAQ_MENUS[PROGRAM_TRACKS[payload]]) {
       await sendProgramFaqMenu(object, senderId, PROGRAM_TRACKS[payload])
@@ -1802,12 +1870,20 @@ async function start() {
 
   })
 
+  uploadAI101Pdf().catch(error => {
+    console.error('AI101 PDF upload failed:', error.message)
+  })
+
   warmIntentClassifier().catch(error => {
     console.error('Intent classifier warmup failed:', error.message)
   })
 
   warmRag().catch(error => {
     console.error('RAG warmup failed:', error.message)
+  })
+
+  uploadAI101Pdf().catch(error => {
+    console.error('AI101 PDF upload failed:', error.message)
   })
 }
 
